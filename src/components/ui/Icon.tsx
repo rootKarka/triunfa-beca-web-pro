@@ -19,7 +19,7 @@ const ICONS: Record<string, LucideIcon> = {
   'shield-check': ShieldCheck,
 };
 
-export function Icon({ name, ...props }: { name?: string | null } & LucideProps) {
+export function Icon({ name, ...props }: { name?: string | null } & Omit<LucideProps, 'name'>) {
   const Component = (name && ICONS[name]) || Sparkles;
   return <Component aria-hidden="true" {...props} />;
 }
