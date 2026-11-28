@@ -1,26 +1,44 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* Paleta y tipografías de Triunfa Beca.
+   Con Tailwind 4 se definen aquí y quedan disponibles como clases: bg-marino, text-noche, font-display... */
+@theme {
+  --color-noche: #021024;        /* textos principales, pie de página */
+  --color-marino: #052659;       /* color principal de la marca */
+  --color-acero: #5483b3;        /* íconos, detalles */
+  --color-acero-oscuro: #3d6189; /* texto secundario sobre fondo claro (contraste AA) */
+  --color-gris-azul: #7da0ca;    /* bordes, texto suave sobre fondo oscuro */
+  --color-celeste: #c1e8ff;      /* fondos suaves, etiquetas */
+  --color-fondo: #f5faff;        /* fondo de secciones alternas */
+  --color-dorado: #ffc23d;       /* botones de acción */
+  --color-dorado-oscuro: #f2ae1c;
+  --color-rojo: #d7192a;         /* solo logo y detalles mínimos */
+
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-noche antialiased;
+  }
+  ::selection {
+    @apply bg-dorado text-noche;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Accesibilidad: si el usuario pidió menos movimiento en su sistema, se desactivan animaciones. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }
