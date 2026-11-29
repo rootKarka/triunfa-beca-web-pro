@@ -3,6 +3,7 @@ import { ArrowRight } from 'lucide-react';
 import type { SectionProps } from '@/lib/types';
 import { Section, SectionHeader } from '@/components/ui/Section';
 import { Icon } from '@/components/ui/Icon';
+import { LevelLink } from '@/components/forms/LevelLink';
 
 // Un acento por nivel para diferenciarlos, siempre dentro de la paleta.
 const ACCENTS = ['bg-dorado text-noche', 'bg-acero text-white', 'bg-marino text-white', 'bg-noche text-dorado'];
@@ -33,13 +34,10 @@ export function Levels({ content, data, tone }: SectionProps) {
                 ))}
               </ul>
             )}
-            <a
-              href={`?nivel=${level.slug}#informes`}
-              className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-marino"
-            >
+            <LevelLink slug={level.slug} className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-bold text-marino">
               {content.cardButtonLabel}
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
-            </a>
+            </LevelLink>
           </li>
         ))}
       </ul>
