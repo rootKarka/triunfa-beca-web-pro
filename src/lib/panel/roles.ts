@@ -18,6 +18,7 @@ export const NAVIGATION: NavItem[] = [
   { href: '/panel/alumnos', label: 'Alumnos', icon: 'users', roles: ['ADMIN', 'ASESOR', 'DOCENTE'] },
   { href: '/panel/simulacros', label: 'Simulacros', icon: 'book-open-check', roles: ['ADMIN', 'ASESOR', 'DOCENTE'] },
   { href: '/panel/contenido', label: 'Contenido web', icon: 'globe', roles: ['ADMIN'] },
+  { href: '/panel/usuarios', label: 'Usuarios', icon: 'user-cog', roles: ['ADMIN'] },
 ];
 
 export const isStaffRole = (role: unknown): role is StaffRole => PANEL_ROLES.includes(role as StaffRole);

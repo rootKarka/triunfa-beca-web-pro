@@ -117,3 +117,10 @@ export type ExamDetail = ExamListItem & {
   ranking: { rank: number | null; studentId: string; fullName: string; score: number; courses: CourseScore[] }[];
   studentsWithoutResult: { id: string; fullName: string }[];
 };
+
+// ── Personal (módulo Usuarios) ──
+export type StaffRoleName = 'ADMIN' | 'ASESOR' | 'DOCENTE';
+export type StaffAccount = {
+  id: string; email: string; fullName: string; role: StaffRoleName; isActive: boolean;
+  lastLoginAt: string | null; createdAt: string; openLeads: number; manageable: boolean;
+};

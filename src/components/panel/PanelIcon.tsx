@@ -1,5 +1,5 @@
 import {
-  BookOpenCheck, ClipboardList, FileText, Globe, LayoutDashboard, Users, type LucideProps,
+  BookOpenCheck, ClipboardList, FileText, Globe, LayoutDashboard, UserCog, Users, type LucideProps,
 } from 'lucide-react';
 
 const ICONS = {
@@ -9,6 +9,7 @@ const ICONS = {
   users: Users,
   'book-open-check': BookOpenCheck,
   globe: Globe,
+  'user-cog': UserCog,
 };
 
 export function PanelIcon({ name, ...props }: { name: string } & Omit<LucideProps, 'name'>) {
