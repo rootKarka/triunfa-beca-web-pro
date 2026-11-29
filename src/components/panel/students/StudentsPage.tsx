@@ -47,12 +47,12 @@ export function StudentsPage() {
       <PageHeader title="Alumnos" description="Matriculados en la academia, con su asistencia de los últimos 30 días y su último simulacro." />
 
       <div className="panel-card mb-4 flex flex-col gap-3 p-4 sm:flex-row sm:flex-wrap sm:items-center">
-        <label className="relative min-w-0 flex-1 sm:max-w-xs">
+        <label className="relative w-full sm:w-72 sm:flex-none">
           <span className="sr-only">Buscar por nombre o DNI</span>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-acero" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nombre o DNI" className="panel-input h-10 pl-9" />
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-wrap gap-2 sm:flex-1">
           <FilterSelect label="Nivel" allLabel="Todos los niveles" value={values.levelId} onChange={(e) => set({ levelId: e.target.value })} options={levels.map((l) => ({ value: l.id, label: l.name }))} />
           <FilterSelect label="Turno" allLabel="Todos los turnos" value={values.shiftId} onChange={(e) => set({ shiftId: e.target.value })} options={shifts.map((s) => ({ value: s.id, label: s.name }))} />
           <FilterSelect label="Matrícula" allLabel="Toda matrícula" value={values.status} onChange={(e) => set({ status: e.target.value })}

@@ -54,12 +54,12 @@ export function LeadsPage() {
       />
 
       <div className="panel-card mb-4 flex flex-col gap-3 p-4 lg:flex-row lg:flex-wrap lg:items-center">
-        <label className="relative min-w-0 flex-1 lg:max-w-xs">
+        <label className="relative w-full lg:w-72 lg:flex-none">
           <span className="sr-only">Buscar por nombre, celular, DNI o correo</span>
           <Search aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-acero" />
           <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Nombre, celular, DNI o correo" className="panel-input h-10 pl-9" />
         </label>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex min-w-0 flex-wrap gap-2 lg:flex-1">
           {!isBoard && (
             <FilterSelect label="Estado" allLabel="Todos los estados" value={values.status} onChange={(e) => set({ status: e.target.value })}
               options={LEAD_STATUS_ORDER.map((s) => ({ value: s, label: LEAD_STATUS[s].label }))} />
@@ -82,7 +82,7 @@ export function LeadsPage() {
             </Button>
           )}
         </div>
-        <div role="group" aria-label="Vista" className="flex rounded-xl border border-gris-azul/40 p-1 lg:ml-auto">
+        <div role="group" aria-label="Vista" className="flex shrink-0 self-start rounded-xl border border-gris-azul/40 p-1 lg:ml-auto lg:self-center">
           <button type="button" aria-pressed={!isBoard} onClick={() => set({ view: null })}
             className={`panel-btn h-8 px-3 ${!isBoard ? 'bg-marino text-white' : 'text-acero-oscuro hover:bg-fondo'}`}><List className="size-4" />Tabla</button>
           <button type="button" aria-pressed={isBoard} onClick={() => set({ view: 'tablero', status: null, sort: null })}
