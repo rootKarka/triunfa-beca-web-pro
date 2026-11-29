@@ -49,6 +49,14 @@ export type PageSection = { key: string; dataSource: DataSource; content: Sectio
 
 export type Seo = { metaTitle: string; metaDescription: string; ogImage?: ImageValue } | null;
 
+// Textos del asistente (editables en el CMS). null = el admin lo apagó.
+export type AssistantContent = {
+  title: string;
+  welcome: string;
+  placeholder: string;
+  quickReplies: { text: string }[];
+} | null;
+
 export type PublicContent = {
   levels: Level[];
   services: Service[];
@@ -59,6 +67,7 @@ export type PublicContent = {
   settings: Settings;
   sections: PageSection[];
   seo: Seo;
+  assistant: AssistantContent;
 };
 
 // Lo que recibe cada componente de sección.

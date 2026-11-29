@@ -6,6 +6,7 @@ import { whatsappLink } from '@/lib/format';
 import { Header } from '@/components/site/Header';
 import { Footer } from '@/components/site/Footer';
 import { WhatsAppButton } from '@/components/site/WhatsAppButton';
+import { ChatWidget } from '@/components/chat/ChatWidget';
 
 export default async function PublicLayout({ children }: { children: ReactNode }) {
   const data = await getContent();
@@ -23,7 +24,8 @@ export default async function PublicLayout({ children }: { children: ReactNode }
       <Header links={links} ctaHref={ctaHref} />
       <main id="contenido">{children}</main>
       <Footer settings={data.settings} links={links} />
-      <WhatsAppButton href={whatsappLink(data.settings)} />
+      <WhatsAppButton href={whatsappLink(data.settings)} raised={Boolean(data.assistant)} />
+      {data.assistant && <ChatWidget assistant={data.assistant} whatsappHref={whatsappLink(data.settings)} />}
     </>
   );
 }
