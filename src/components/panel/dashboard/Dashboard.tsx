@@ -73,7 +73,7 @@ export function Dashboard({ firstName }: { firstName: string }) {
               trend={data.summary.weeklyChange ? (data.summary.weeklyChange > 0 ? 'up' : 'down') : undefined}
               href="/panel/solicitudes"
             />
-            <Metric icon={Target} label="Tasa de conversión" value={`${data.summary.conversionRate}%`} note="Solicitudes que terminaron en matrícula (90 días)" />
+            <Metric icon={Target} label="Tasa de conversión" value={`${data.summary.conversionRate}%`} note="Solicitudes que terminaron en matrícula (90 días)" href="/panel/solicitudes?status=MATRICULADO" />
             <Metric icon={FileText} label="Pre-matrículas pendientes" value={String(data.summary.pendingPreEnrollments)} note={data.summary.pendingPreEnrollments ? 'Requieren revisión' : 'Todo al día'} href="/panel/pre-matriculas" />
             <Metric icon={GraduationCap} label="Alumnos activos" value={String(data.summary.activeStudents)} note="Con matrícula vigente" href="/panel/alumnos" />
           </div>

@@ -10,6 +10,7 @@ import type { LeadListItem, LeadStatus } from '@/lib/panel/types';
 import { PriorityBadge } from '../ui/Badge';
 import { ErrorState, Skeleton } from '../ui/States';
 import { useToast } from '../ui/Toast';
+import { StickyScroll } from '../ui/StickyScroll';
 import { LostReasonDialog } from './LostReasonDialog';
 
 export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: (id: string) => void }) {
@@ -59,7 +60,8 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
       {truncated && (
         <p className="mb-3 text-xs text-acero-oscuro">Se muestran las {leads.length} solicitudes más recientes de {board.data.meta.total}. Usa los filtros o la vista de tabla para ver el resto.</p>
       )}
-      <div className="flex gap-4 overflow-x-auto pb-4">
+      <StickyScroll label="Desplazar el tablero" step={288}>
+      <div className="flex w-max gap-4 pb-4">
         {LEAD_STATUS_ORDER.map((status) => {
           const items = leads.filter((l) => l.status === status);
           const allowed = dragging ? canTransition(dragging.status, status) : false;
@@ -131,6 +133,7 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
           );
         })}
       </div>
+      </StickyScroll>
       <LostReasonDialog
         key={lost?.id ?? 'none'}
         open={Boolean(lost)} name={lost?.fullName} loading={change.isPending}

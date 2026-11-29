@@ -74,6 +74,27 @@
   background-size: 56px 56px;
 }
 
+/* Barra de desplazamiento visible (tablero de solicitudes) */
+.panel-scrollbar {
+  scrollbar-width: auto;
+  scrollbar-color: #7da0ca #f5faff;
+}
+.panel-scrollbar::-webkit-scrollbar {
+  height: 12px;
+}
+.panel-scrollbar::-webkit-scrollbar-track {
+  background: #f5faff;
+  border-radius: 999px;
+}
+.panel-scrollbar::-webkit-scrollbar-thumb {
+  background: #7da0ca;
+  border-radius: 999px;
+  border: 2px solid #f5faff;
+}
+.panel-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: #5483b3;
+}
+
 /* Diálogos nativos del panel */
 dialog.panel-dialog::backdrop {
   background: rgb(2 16 36 / 0.45);
