@@ -1,6 +1,6 @@
 # Web Triunfa Beca (Next.js 16)
 
-Web pública + (más adelante) panel administrativo. El contenido sale de la API y se edita desde el panel.
+Web pública (`/`) + panel administrativo (`/panel`) en un solo proyecto. El contenido sale de la API y se edita desde el panel.
 
 ## 1. Crear el proyecto (una sola vez)
 
@@ -9,7 +9,7 @@ En la carpeta raíz del repositorio (al lado de `api/`):
 ```bash
 npx create-next-app@latest web --ts --tailwind --eslint --app --src-dir --import-alias "@/*" --use-npm
 cd web
-npm install lucide-react zod server-only
+npm install lucide-react zod server-only @tanstack/react-query
 npm install -D tailwindcss @tailwindcss/postcss   # ya vienen si usaste --tailwind; no hace daño repetirlo
 ```
 
@@ -85,6 +85,58 @@ src/
 - Informes usa clave de idempotencia (un doble clic no crea dos solicitudes).
 - Pre-matrícula: 3 pasos; si la API rechaza un campo de otro paso, el formulario vuelve a ese paso.
 
-## Pendiente
+## Asistente IA (chat)
 
-- Asistente IA del chat.
+- `components/chat/ChatWidget.tsx`: burbuja + panel. Textos editables en el CMS (sección `asistente`); si el admin la oculta, no aparece.
+- Habla con la API a través de `lib/actions/chat.ts` (Server Actions). La conversación se guarda en `sessionStorage`.
+- Si la IA detecta interés, muestra una tarjeta: el visitante confirma nombre y celular y acepta la política → solicitud en el CRM.
+- `lib/server/api.ts`: cliente HTTP del servidor compartido por formularios y chat (reenvía la IP real con `BFF_SECRET`).
+
+## Panel administrativo (`/panel`)
+
+**Para actualizar un proyecto que ya existe:** `npm install @tanstack/react-query` y copia encima `src/` (no hay variables nuevas:
+usa `API_URL` y `BFF_SECRET`, que ya tienes).
+
+Ingresa en `/panel/login` con los usuarios del seed (contraseña `TriunfaDemo2026!`):
+
+| Usuario | Ve |
+|---|---|
+| `admin@triunfabeca.pe` | Todo, incluido **Contenido web** |
+| `asesora@triunfabeca.pe` | Inicio, Solicitudes, Pre-matrículas, Alumnos, Simulacros |
+| `docente@triunfabeca.pe` | Alumnos (marca asistencia) y Simulacros (registra notas) |
+
+Alumnos y apoderados no entran al panel: usan la app móvil.
+
+### Seguridad (patrón BFF)
+
+```
+Navegador ──► /panel/api/* (Next.js, mismo dominio) ──► API en Render
+   cookies httpOnly          agrega el token y la IP firmada
+```
+
+- Los tokens viven en **cookies httpOnly** (`tb_at`, `tb_rt`) con `SameSite=Lax`, `Secure` en producción y ruta `/panel`:
+  el JavaScript del navegador no puede leerlos y la web pública no los recibe.
+- `src/app/panel/api/[...path]/route.ts` solo deja pasar rutas del panel (lista blanca) y exige la cabecera
+  `X-Panel-Request` + mismo origen en todo envío (protección CSRF).
+- `src/proxy.ts` (el "middleware" de Next 16) manda al login a quien no tiene sesión.
+- El access token dura 15 min: cuando vence, el panel lo renueva **una sola vez** aunque haya varias pestañas
+  abiertas (Web Locks). La API cierra todas las sesiones si ve un refresh token reutilizado, así que esto importa.
+- El menú se arma según el rol, pero **los permisos reales los aplica la API** en cada petición.
+
+### Organización
+
+```
+src/proxy.ts                       protege /panel
+src/app/panel/login/               ingreso (Server Action)
+src/app/panel/(app)/               páginas con sesión: inicio, solicitudes, pre-matriculas, alumnos, simulacros, contenido, cuenta
+src/app/panel/api/                 puente hacia la API + renovación de sesión
+src/lib/panel/                     sesión, cliente HTTP, tipos, etiquetas, hooks de datos (React Query)
+src/components/panel/              interfaz: ui/, charts/, leads/, pre-enrollments/, students/, exams/, cms/
+```
+
+- **Datos:** TanStack Query (caché, actualización tras cada cambio, reintentos solo ante fallas del servidor).
+- **Filtros en la URL:** se pueden recargar o compartir (`/panel/solicitudes?priority=ALTA&view=tablero`).
+- **Gráficos:** SVG propios (sin librerías), con tooltip y tabla oculta para lectores de pantalla.
+- **Editor de contenido:** el formulario de cada sección se genera con la definición que envía la API
+  (`api/src/modules/cms/sections/definitions.js`); una sección nueva en la API aparece sola en el panel.
+- **Fotos:** el navegador sube directo a Cloudinary con una firma de la API (la foto no pasa por Render ni Vercel).

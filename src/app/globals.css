@@ -14,6 +14,11 @@
   --color-dorado-oscuro: #f2ae1c;
   --color-rojo: #d7192a;         /* solo logo y detalles mínimos */
 
+  /* Estados del panel (contraste AA sobre blanco) */
+  --color-alerta: #b42318;       /* prioridad alta, errores */
+  --color-aviso: #b54708;        /* pendientes */
+  --color-exito: #067647;        /* aprobado, matriculado */
+
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
@@ -28,6 +33,50 @@
   ::selection {
     @apply bg-dorado text-noche;
   }
+}
+
+/* ───────── Panel administrativo ───────── */
+@layer components {
+  .panel-card {
+    @apply rounded-2xl border border-celeste bg-white shadow-[0_14px_36px_-24px_rgb(2_16_36/0.25)];
+  }
+  .panel-input {
+    @apply w-full rounded-xl border border-gris-azul/50 bg-white px-3 text-sm text-noche outline-none transition
+      placeholder:text-acero-oscuro/70 focus:border-acero focus:ring-4 focus:ring-celeste/70
+      disabled:cursor-not-allowed disabled:bg-fondo aria-[invalid=true]:border-alerta;
+  }
+  .panel-btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 text-sm font-bold whitespace-nowrap transition
+      focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-celeste disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .panel-btn-primary {
+    @apply bg-marino text-white hover:bg-noche;
+  }
+  .panel-btn-gold {
+    @apply bg-dorado text-noche hover:bg-dorado-oscuro;
+  }
+  .panel-btn-outline {
+    @apply border border-gris-azul/50 bg-white text-noche hover:bg-fondo;
+  }
+  .panel-btn-ghost {
+    @apply text-acero-oscuro hover:bg-fondo hover:text-noche;
+  }
+  .panel-btn-danger {
+    @apply bg-alerta text-white hover:bg-alerta/90;
+  }
+}
+
+/* Cuadrícula decorativa del login */
+.panel-grid {
+  background-image:
+    linear-gradient(to right, rgb(84 131 179 / 0.14) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(84 131 179 / 0.14) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Diálogos nativos del panel */
+dialog.panel-dialog::backdrop {
+  background: rgb(2 16 36 / 0.45);
 }
 
 /* Accesibilidad: si el usuario pidió menos movimiento en su sistema, se desactivan animaciones. */
