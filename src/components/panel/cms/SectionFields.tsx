@@ -15,7 +15,19 @@ export type FieldDef = {
   options?: string[];
   itemLabel?: string;
   fields?: Record<string, FieldDef>;
+  fixedHref?: string; // botones: destino fijo definido por la API (no se edita)
 };
+
+// Destinos de los botones en palabras simples.
+const DESTINATIONS: Record<string, string> = {
+  '#matricula': 'al formulario "Inicia tu matrícula"',
+  '#informes': 'al formulario "¿Quieres más información?"',
+  '#contacto': 'a la sección de contacto',
+  '#beca18': 'a la sección Beca 18',
+  '#niveles': 'a la sección de niveles',
+  '#horarios': 'a la sección de horarios',
+};
+const describeHref = (href?: string) => (href ? DESTINATIONS[href] ?? `a ${href}` : 'a su sección');
 export type Fields = Record<string, FieldDef>;
 type Value = Record<string, unknown>;
 type Errors = Record<string, string>;
@@ -39,8 +51,9 @@ export function cleanForApi(fields: Fields, value: Value): Value {
       const v = value[key];
       if (field.type === 'list') return [key, (Array.isArray(v) ? v : []).map((item) => cleanForApi(field.fields ?? {}, item as Value))];
       if (field.type === 'button') {
+        // Solo se edita el texto; el destino lo fija la API. Botón opcional sin texto = sin botón.
         const b = (v ?? {}) as { label?: string; href?: string };
-        return [key, !field.required && !b.label?.trim() && !b.href?.trim() ? null : { label: b.label ?? '', href: b.href ?? '' }];
+        return [key, !field.required && !b.label?.trim() ? null : { label: b.label ?? '', href: field.fixedHref ?? b.href ?? '' }];
       }
       if (field.type === 'image' && v && typeof v === 'object' && !(v as ImageValue).url) return [key, null];
       return [key, v ?? (field.type === 'image' ? null : '')];
@@ -84,16 +97,15 @@ export function SectionFields({ fields, value, onChange, errors, path = '' }: { 
           }
           case 'button': {
             const b = (current ?? { label: '', href: '' }) as { label: string; href: string };
+            const buttonError = error || errors[`${p}.label`] || errors[`${p}.href`];
             return (
-              <fieldset key={key} className="space-y-1.5">
-                <legend>{label}</legend>
-                <div className="grid gap-2 sm:grid-cols-2">
-                  <input aria-label={`${field.label}: texto`} value={b.label} maxLength={40} placeholder="Texto del botón" onChange={(e) => set(key, { ...b, label: e.target.value })} className="panel-input h-11" aria-invalid={Boolean(errors[`${p}.label`]) || undefined} />
-                  <input aria-label={`${field.label}: enlace`} value={b.href} placeholder="#informes o https://..." onChange={(e) => set(key, { ...b, href: e.target.value })} className="panel-input h-11" aria-invalid={Boolean(errors[`${p}.href`]) || undefined} />
-                </div>
-                <p className="text-xs text-acero-oscuro">Enlace: una sección de la página (#informes, #matricula), una página (/privacidad) o una web (https://).</p>
-                {(error || errors[`${p}.label`] || errors[`${p}.href`]) && <p className="text-xs font-semibold text-alerta">{error || errors[`${p}.label`] || errors[`${p}.href`]}</p>}
-              </fieldset>
+              <div key={key} className="space-y-1.5">
+                <div className="flex items-baseline justify-between gap-2"><label htmlFor={inputId}>{label}</label><Counter value={b.label ?? ''} max={40} /></div>
+                <input id={inputId} value={b.label ?? ''} maxLength={40} placeholder={field.required ? 'Texto del botón' : 'Texto del botón (déjalo vacío para no mostrarlo)'}
+                  onChange={(e) => set(key, { ...b, label: e.target.value })} className="panel-input h-11" aria-invalid={Boolean(buttonError) || undefined} />
+                <p className="text-xs text-acero-oscuro">Lleva {describeHref(field.fixedHref ?? b.href)}.</p>
+                {buttonError && <p className="text-xs font-semibold text-alerta">{buttonError}</p>}
+              </div>
             );
           }
           case 'icon':
