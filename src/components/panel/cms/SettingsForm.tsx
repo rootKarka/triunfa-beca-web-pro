@@ -40,7 +40,7 @@ export function SettingsForm() {
     try {
       await save.mutateAsync(body);
       setErrors({});
-      toast.success('Datos guardados. Se publican en la web en unos segundos.');
+      toast.success('Datos guardados y publicados en la web.');
     } catch (error) {
       if (error instanceof ApiError && Object.keys(error.fieldErrors).length) setErrors(error.fieldErrors);
       else toast.error(errorMessage(error));

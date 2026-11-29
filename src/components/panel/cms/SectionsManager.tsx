@@ -18,7 +18,7 @@ export type Section = {
 };
 
 const KEY = ['cms', 'sections'];
-const PUBLISH_NOTE = 'Los cambios se publican en la web en unos segundos.';
+const PUBLISH_NOTE = 'Ya se ve en la web.';
 
 export function SectionsManager() {
   const client = useQueryClient();

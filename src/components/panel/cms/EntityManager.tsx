@@ -196,7 +196,7 @@ function EntityForm({ config, row, levelId, nextSortOrder, onClose, onSaved }: {
     }
     try {
       await save.mutateAsync(body);
-      toast.success(`${row ? 'Cambios guardados' : 'Agregado'}. Se publica en la web en unos segundos.`);
+      toast.success(`${row ? 'Cambios guardados' : 'Agregado'}. Ya se ve en la web.`);
       onSaved();
     } catch (error) {
       if (error instanceof ApiError && Object.keys(error.fieldErrors).length) setErrors(error.fieldErrors);

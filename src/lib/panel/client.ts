@@ -1,3 +1,5 @@
+import { announceContentChange } from '@/lib/live-content';
+
 // Cliente HTTP del panel en el navegador. Habla SOLO con /panel/api (mismo dominio),
 // nunca con la API directamente: los tokens están en cookies httpOnly que el navegador envía solo.
 export type FieldErrors = Record<string, string>;
@@ -91,6 +93,8 @@ async function send(path: string, { method = 'GET', body, query }: Options, retr
     const fallback = response.status >= 500 ? 'El servidor tuvo un problema. Intenta de nuevo en un momento.' : 'No se pudo completar la acción.';
     throw new ApiError(response.status, json.error?.code ?? 'ERROR', json.error?.message ?? fallback, json.error?.details);
   }
+  // Se guardó contenido de la web: avisa a las pestañas de la web abiertas para que se actualicen solas.
+  if (method !== 'GET' && path.startsWith('admin/cms/') && !path.startsWith('admin/cms/media/')) announceContentChange();
   return json;
 }
 
