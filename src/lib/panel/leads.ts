@@ -15,6 +15,13 @@ export function canTransition(from: LeadStatus, to: LeadStatus) {
   return FLOW.indexOf(to) > FLOW.indexOf(from);
 }
 
+// Estados que solo pone el sistema (copia de leads.state.js): "Pre-matriculada" al registrar la
+// pre-matrícula con sus datos, y "Matriculada" al aprobarla. En el tablero, soltar en
+// "Pre-matriculada" abre el formulario de pre-matrícula en vez de cambiar el estado.
+export const SYSTEM_ONLY: LeadStatus[] = ['PRE_MATRICULADO', 'MATRICULADO'];
+export const canTransitionManually = (from: LeadStatus, to: LeadStatus) => canTransition(from, to) && !SYSTEM_ONLY.includes(to);
+export const canRegisterPreEnrollment = (status: LeadStatus) => ['NUEVO', 'CONTACTADO', 'INTERESADO', 'PRE_MATRICULADO'].includes(status);
+
 export type LeadFilters = {
   q?: string; status?: string; source?: string; priority?: string; levelId?: string; assignedToId?: string;
   sort?: string; page?: number;
@@ -107,3 +114,28 @@ export function useCreateLead() {
 }
 
 export const whatsappUrl = (phone: string, text = '') => `https://wa.me/51${phone}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+
+// Datos que el formulario de pre-matrícula toma de la solicitud para prellenar.
+export type LeadForPreEnrollment = {
+  id: string; fullName: string; phone: string; email: string | null; dni?: string | null;
+  level: { id: string } | null; service: { id: string } | null;
+};
+
+export type PreEnrollmentInput = {
+  student: { firstName: string; lastNameFather: string; lastNameMother: string; dni: string; birthDate: string; phone: string; email: string };
+  academic: { levelId: string; gradeId: string; serviceId: string; shiftId: string };
+  guardian: { fullName: string; dni: string; phone: string; email?: string };
+};
+
+export function useCreatePreEnrollmentFromLead() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ leadId, body }: { leadId: string; body: PreEnrollmentInput }) =>
+      api.post<{ id: string }>(`admin/pre-enrollments/from-lead/${leadId}`, body),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: leadKeys.all });
+      client.invalidateQueries({ queryKey: ['pre-enrollments'] });
+      client.invalidateQueries({ queryKey: ['dashboard'] });
+    },
+  });
+}

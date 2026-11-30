@@ -3,7 +3,8 @@
 // Solo se resaltan las columnas permitidas por la máquina de estados; la API vuelve a validarlo.
 import { useState, type DragEvent } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
-import { canTransition, leadKeys, useChangeStatus, useLeadBoard, type LeadFilters } from '@/lib/panel/leads';
+import { canTransition, canTransitionManually, leadKeys, useChangeStatus, useLeadBoard, type LeadFilters } from '@/lib/panel/leads';
+import { PreEnrollmentFormDialog } from '../pre-enrollments/PreEnrollmentFormDialog';
 import { errorMessage, type Page } from '@/lib/panel/client';
 import { LEAD_SOURCE, LEAD_STATUS, LEAD_STATUS_ORDER, timeAgo } from '@/lib/panel/labels';
 import type { LeadListItem, LeadStatus } from '@/lib/panel/types';
@@ -21,11 +22,22 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
   const [dragging, setDragging] = useState<LeadListItem | null>(null);
   const [over, setOver] = useState<LeadStatus | null>(null);
   const [lost, setLost] = useState<LeadListItem | null>(null);
+  const [registering, setRegistering] = useState<LeadListItem | null>(null);
+
+  // "Pre-matriculada" no es un simple cambio de estado: abre el formulario de pre-matrícula.
+  // "Matriculada" solo la pone el sistema al aprobar la pre-matrícula.
+  const allowedFor = (lead: LeadListItem, status: LeadStatus) =>
+    status === 'PRE_MATRICULADO' ? canTransition(lead.status, status) : canTransitionManually(lead.status, status);
 
   const key = leadKeys.board(filters);
 
   async function move(lead: LeadListItem, status: LeadStatus, note?: string) {
-    if (!canTransition(lead.status, status)) {
+    if (status === 'MATRICULADO') {
+      toast.error('Pasa a "Matriculada" sola cuando se aprueba su pre-matrícula.');
+      return;
+    }
+    if (status === 'PRE_MATRICULADO' && canTransition(lead.status, status)) { setRegistering(lead); return; }
+    if (!canTransitionManually(lead.status, status)) {
       toast.error(`No se puede pasar de "${LEAD_STATUS[lead.status].label}" a "${LEAD_STATUS[status].label}".`);
       return;
     }
@@ -64,7 +76,7 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
       <div className="flex w-max gap-4 pb-4">
         {LEAD_STATUS_ORDER.map((status) => {
           const items = leads.filter((l) => l.status === status);
-          const allowed = dragging ? canTransition(dragging.status, status) : false;
+          const allowed = dragging ? allowedFor(dragging, status) : false;
           const onDrop = (e: DragEvent) => {
             e.preventDefault();
             setOver(null);
@@ -114,8 +126,8 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
                             className="max-w-[92px] rounded-md border border-gris-azul/40 bg-white px-1 py-0.5 text-[11px] font-semibold text-noche"
                           >
                             <option value="">Mover a…</option>
-                            {LEAD_STATUS_ORDER.filter((s) => canTransition(lead.status, s)).map((s) => (
-                              <option key={s} value={s}>{LEAD_STATUS[s].label}</option>
+                            {LEAD_STATUS_ORDER.filter((s) => allowedFor(lead, s)).map((s) => (
+                              <option key={s} value={s}>{s === 'PRE_MATRICULADO' ? 'Pre-matricular…' : LEAD_STATUS[s].label}</option>
                             ))}
                           </select>
                         </label>
@@ -134,6 +146,7 @@ export function LeadsBoard({ filters, onOpen }: { filters: LeadFilters; onOpen: 
         })}
       </div>
       </StickyScroll>
+      {registering && <PreEnrollmentFormDialog lead={registering} onClose={() => setRegistering(null)} />}
       <LostReasonDialog
         key={lost?.id ?? 'none'}
         open={Boolean(lost)} name={lost?.fullName} loading={change.isPending}

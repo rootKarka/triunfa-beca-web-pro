@@ -1,10 +1,11 @@
 'use client';
 import { useState, type ReactNode } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Bot, Copy, ExternalLink, MessageCircle, Phone, RefreshCw, Sparkles } from 'lucide-react';
+import { ArrowRight, Bot, ClipboardPlus, Copy, ExternalLink, MessageCircle, Phone, RefreshCw, Sparkles } from 'lucide-react';
 import {
-  useAddActivity, useAssign, useChangeStatus, useClassify, useLead, useStaff, useWhatsappDraft, whatsappUrl,
+  canRegisterPreEnrollment, useAddActivity, useAssign, useChangeStatus, useClassify, useLead, useStaff, useWhatsappDraft, whatsappUrl,
 } from '@/lib/panel/leads';
+import { PreEnrollmentFormDialog } from '../pre-enrollments/PreEnrollmentFormDialog';
 import { errorMessage } from '@/lib/panel/client';
 import { ACTIVITY_LABEL, LEAD_SOURCE, LEAD_STATUS, formatDateTime, timeAgo } from '@/lib/panel/labels';
 import type { LeadDetail, LeadStatus } from '@/lib/panel/types';
@@ -52,6 +53,7 @@ function LeadBody({ lead }: { lead: LeadDetail }) {
   const assign = useAssign();
   const classify = useClassify();
   const [lostOpen, setLostOpen] = useState(false);
+  const [registering, setRegistering] = useState(false);
 
   async function moveTo(status: LeadStatus, note?: string) {
     if (status === 'PERDIDO' && !note) { setLostOpen(true); return; }
@@ -109,6 +111,18 @@ function LeadBody({ lead }: { lead: LeadDetail }) {
         ) : (
           <p className="text-sm text-acero-oscuro">Esta solicitud ya terminó su proceso (matriculada).</p>
         )}
+        {!lead.preEnrollment && canRegisterPreEnrollment(lead.status) && (
+          <div className={`mt-3 rounded-xl border px-4 py-3 ${lead.status === 'PRE_MATRICULADO' ? 'border-aviso/30 bg-aviso/10' : 'border-celeste bg-celeste/25'}`}>
+            <p className="text-sm">
+              {lead.status === 'PRE_MATRICULADO'
+                ? 'Figura como pre-matriculada, pero faltan los datos de la pre-matrícula. Complétalos para poder aprobarla.'
+                : '¿La familia ya decidió matricularse? Registra la pre-matrícula con los datos del alumno y del apoderado.'}
+            </p>
+            <Button size="sm" className="mt-2" onClick={() => setRegistering(true)}>
+              <ClipboardPlus className="size-4" />{lead.status === 'PRE_MATRICULADO' ? 'Completar pre-matrícula' : 'Registrar pre-matrícula'}
+            </Button>
+          </div>
+        )}
         {lead.preEnrollment && (
           <Link href={`/panel/pre-matriculas?id=${lead.preEnrollment.id}`} className="mt-3 flex items-center justify-between rounded-xl border border-celeste bg-fondo px-4 py-3 text-sm font-bold hover:border-acero/50">
             <span>Tiene pre-matrícula</span><PreEnrollmentBadge status={lead.preEnrollment.status} />
@@ -159,6 +173,7 @@ function LeadBody({ lead }: { lead: LeadDetail }) {
 
       <Activity lead={lead} />
 
+      {registering && <PreEnrollmentFormDialog lead={lead} onClose={() => setRegistering(false)} />}
       <LostReasonDialog key={lostOpen ? 'open' : 'closed'} open={lostOpen} name={lead.fullName} loading={changeStatus.isPending} onClose={() => setLostOpen(false)} onConfirm={(note) => moveTo('PERDIDO', note)} />
     </div>
   );
