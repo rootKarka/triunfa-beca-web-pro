@@ -41,6 +41,10 @@ export function ResultForm({ exam, editing, onCancelEdit, onSaved }: { exam: Exa
 
   const parsed = rows.map((r) => ({ course: r.course.trim(), correct: Number(r.correct || 0), total: Number(r.total || 0) }));
   const preview = previewScore(parsed, exam.maxScore);
+  // Aviso inmediato mientras se escribe: los aciertos nunca pueden superar las preguntas del curso.
+  const over = rows.map((r) => (r.correct !== '' && r.total !== '' && Number(r.correct) > Number(r.total) ? `Máximo ${r.total} aciertos: el curso tiene ${r.total} preguntas` : ''));
+  const hasOver = over.some(Boolean);
+  const rowError = (i: number) => errors[i] || over[i];
   const update = (i: number, patch: Partial<Row>) => {
     setRows((list) => list.map((r, j) => (j === i ? { ...r, ...patch } : r)));
     setErrors((e) => { const { [i]: _removed, ...rest } = e; return rest; });
@@ -51,7 +55,7 @@ export function ResultForm({ exam, editing, onCancelEdit, onSaved }: { exam: Exa
     setErrors(found);
     if (!studentId) { toast.error('Elige al alumno'); return; }
     if (!rows.length) { toast.error('Agrega al menos un curso'); return; }
-    if (Object.keys(found).length) return;
+    if (Object.keys(found).length) { toast.error('Revisa los cursos marcados'); return; }
     try {
       const result = await save.mutateAsync({ studentId, courses: parsed });
       toast.success(`Guardado: ${result.saved?.fullName ?? 'alumno'} · ${result.saved?.score ?? preview} puntos · puesto ${result.saved?.rank ?? '—'}`);
@@ -97,12 +101,12 @@ export function ResultForm({ exam, editing, onCancelEdit, onSaved }: { exam: Exa
               {rows.map((row, i) => (
                 <li key={i}>
                   <div className="grid grid-cols-[1fr_76px_76px_32px] items-center gap-2">
-                    <input aria-label={`Curso ${i + 1}`} value={row.course} maxLength={60} onChange={(e) => update(i, { course: e.target.value })} className="panel-input h-10" aria-invalid={Boolean(errors[i]) || undefined} />
-                    <input aria-label={`Aciertos en ${row.course || `curso ${i + 1}`}`} value={row.correct} inputMode="numeric" onChange={(e) => update(i, { correct: e.target.value.replace(/\D/g, '').slice(0, 3) })} className="panel-input h-10 text-center" aria-invalid={Boolean(errors[i]) || undefined} />
-                    <input aria-label={`Preguntas de ${row.course || `curso ${i + 1}`}`} value={row.total} inputMode="numeric" onChange={(e) => update(i, { total: e.target.value.replace(/\D/g, '').slice(0, 3) })} className="panel-input h-10 text-center" aria-invalid={Boolean(errors[i]) || undefined} />
+                    <input aria-label={`Curso ${i + 1}`} value={row.course} maxLength={60} onChange={(e) => update(i, { course: e.target.value })} className="panel-input h-10" aria-invalid={Boolean(rowError(i)) || undefined} />
+                    <input aria-label={`Aciertos en ${row.course || `curso ${i + 1}`}`} value={row.correct} inputMode="numeric" onChange={(e) => update(i, { correct: e.target.value.replace(/\D/g, '').slice(0, 3) })} className="panel-input h-10 text-center" aria-invalid={Boolean(rowError(i)) || undefined} />
+                    <input aria-label={`Preguntas de ${row.course || `curso ${i + 1}`}`} value={row.total} inputMode="numeric" onChange={(e) => update(i, { total: e.target.value.replace(/\D/g, '').slice(0, 3) })} className="panel-input h-10 text-center" aria-invalid={Boolean(rowError(i)) || undefined} />
                     <button type="button" onClick={() => { setRows((list) => list.filter((_, j) => j !== i)); setErrors({}); }} aria-label={`Quitar ${row.course || 'curso'}`} className="panel-btn panel-btn-ghost size-8 px-0"><X className="size-4" /></button>
                   </div>
-                  {errors[i] && <p className="mt-1 text-xs font-semibold text-alerta">{errors[i]}</p>}
+                  {rowError(i) && <p role="alert" className="mt-1 text-xs font-semibold text-alerta">{rowError(i)}</p>}
                 </li>
               ))}
             </ul>
@@ -114,8 +118,12 @@ export function ResultForm({ exam, editing, onCancelEdit, onSaved }: { exam: Exa
           </div>
 
           <div className="flex items-center justify-between gap-3 border-t border-celeste pt-4">
-            <p className="text-sm" aria-live="polite">Puntaje: <span className="font-display text-2xl font-bold">{preview}</span><span className="text-acero-oscuro"> / {exam.maxScore}</span></p>
-            <Button onClick={submit} loading={save.isPending}>{editing ? 'Guardar corrección' : 'Guardar resultado'}</Button>
+            {hasOver ? (
+              <p className="text-sm font-semibold text-alerta" aria-live="polite">Corrige los aciertos marcados</p>
+            ) : (
+              <p className="text-sm" aria-live="polite">Puntaje: <span className="font-display text-2xl font-bold">{preview}</span><span className="text-acero-oscuro"> / {exam.maxScore}</span></p>
+            )}
+            <Button onClick={submit} loading={save.isPending} disabled={hasOver}>{editing ? 'Guardar corrección' : 'Guardar resultado'}</Button>
           </div>
         </div>
       )}
