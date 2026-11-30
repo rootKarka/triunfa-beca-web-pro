@@ -1,5 +1,5 @@
 import {
-  BookOpenCheck, ClipboardList, FileText, Globe, LayoutDashboard, UserCog, Users, type LucideProps,
+  BookOpenCheck, CalendarCheck, ClipboardList, FileText, Globe, LayoutDashboard, UserCog, Users, type LucideProps,
 } from 'lucide-react';
 
 const ICONS = {
@@ -7,6 +7,7 @@ const ICONS = {
   'clipboard-list': ClipboardList,
   'file-text': FileText,
   users: Users,
+  'calendar-check': CalendarCheck,
   'book-open-check': BookOpenCheck,
   globe: Globe,
   'user-cog': UserCog,

@@ -43,7 +43,10 @@ function Body({ s }: { s: StudentDetail }) {
   const client = useQueryClient();
   const mark = useMutation({
     mutationFn: () => api.post<{ status: 'REGISTRADA' | 'YA_REGISTRADA' }>('attendance/manual', { studentId: s.student.id }),
-    onSuccess: () => client.invalidateQueries({ queryKey: ['students'] }),
+    onSuccess: () => {
+      client.invalidateQueries({ queryKey: ['students'] });
+      client.invalidateQueries({ queryKey: ['attendance'] }); // la lista del módulo Asistencia
+    },
   });
 
   async function onMark() {
@@ -59,7 +62,7 @@ function Body({ s }: { s: StudentDetail }) {
   return (
     <div className="space-y-6">
       <div className="grid grid-cols-3 gap-2">
-        <Stat label="Asistencia" value={attendance.rate === null ? '—' : `${attendance.rate}%`} note={`${attendance.attendedDays} de ${attendance.expectedDays} días`} />
+        <Stat label="Asistencia" value={attendance.rate === null ? '—' : `${attendance.rate}%`} note={`${attendance.attendedDays} de ${attendance.expectedDays} días${attendance.lateDays ? ` · ${attendance.lateDays} ${attendance.lateDays === 1 ? 'tardanza' : 'tardanzas'}` : ''}`} />
         <Stat label="Racha" value={String(attendance.streak)} note={<span className="inline-flex items-center gap-1"><Flame className="size-3 text-aviso" />días seguidos</span>} />
         <Stat
           label="Último simulacro"
