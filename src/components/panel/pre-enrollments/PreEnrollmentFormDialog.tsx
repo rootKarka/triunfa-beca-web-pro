@@ -26,12 +26,16 @@ function splitName(full: string) {
 
 type Who = 'apoderado' | 'alumno';
 
+// DNI y celular: solo números y con su largo exacto (8 y 9), mientras se escribe.
+const DIGITS: Record<string, number> = { dni: 8, phone: 9 };
+const clean = (name: string, value: string) => (name in DIGITS ? value.replace(/\D/g, '').slice(0, DIGITS[name]) : value);
+
 function initialValues(lead: LeadForPreEnrollment, who: Who): PreEnrollmentInput {
-  const contact = { phone: lead.phone, email: lead.email ?? '', dni: lead.dni ?? '' };
+  const contact = { phone: clean('phone', lead.phone), email: lead.email ?? '', dni: clean('dni', lead.dni ?? '') };
   const academic = { levelId: lead.level?.id ?? '', gradeId: '', serviceId: lead.service?.id ?? '', shiftId: '' };
   return who === 'apoderado'
     ? {
-        student: { firstName: '', lastNameFather: '', lastNameMother: '', dni: '', birthDate: '', phone: lead.phone, email: lead.email ?? '' },
+        student: { firstName: '', lastNameFather: '', lastNameMother: '', dni: '', birthDate: '', phone: contact.phone, email: lead.email ?? '' },
         academic,
         guardian: { fullName: lead.fullName, ...contact },
       }
@@ -125,7 +129,7 @@ function Form({ lead, who, onBack, onClose, onCreated }: { lead: LeadForPreEnrol
     <TextInput
       label={label}
       value={String(values[section][name] ?? '')}
-      onChange={(e) => set(section, name, e.target.value)}
+      onChange={(e) => set(section, name, clean(name, e.target.value))}
       error={errors[`${String(section)}.${name}`]}
       {...extra}
     />
@@ -143,9 +147,9 @@ function Form({ lead, who, onBack, onClose, onCreated }: { lead: LeadForPreEnrol
           {field('student', 'lastNameMother', 'Apellido materno')}
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
-          {field('student', 'dni', 'DNI', { inputMode: 'numeric', maxLength: 8 })}
+          {field('student', 'dni', 'DNI', { inputMode: 'numeric', maxLength: 8, placeholder: '8 dígitos' })}
           {field('student', 'birthDate', 'Fecha de nacimiento', { type: 'date' })}
-          {field('student', 'phone', 'Celular', { inputMode: 'numeric', maxLength: 11 })}
+          {field('student', 'phone', 'Celular', { inputMode: 'numeric', maxLength: 9, placeholder: '9XXXXXXXX' })}
           {field('student', 'email', 'Correo', { type: 'email', hint: 'Será su usuario de la app. Puede ser el de la familia.' })}
         </div>
       </fieldset>
@@ -168,8 +172,8 @@ function Form({ lead, who, onBack, onClose, onCreated }: { lead: LeadForPreEnrol
         <legend className="mb-1 text-xs font-extrabold uppercase tracking-wide text-acero-oscuro">Apoderado</legend>
         {field('guardian', 'fullName', 'Nombre completo')}
         <div className="grid gap-4 sm:grid-cols-2">
-          {field('guardian', 'dni', 'DNI', { inputMode: 'numeric', maxLength: 8 })}
-          {field('guardian', 'phone', 'Celular', { inputMode: 'numeric', maxLength: 11 })}
+          {field('guardian', 'dni', 'DNI', { inputMode: 'numeric', maxLength: 8, placeholder: '8 dígitos' })}
+          {field('guardian', 'phone', 'Celular', { inputMode: 'numeric', maxLength: 9, placeholder: '9XXXXXXXX' })}
         </div>
         {field('guardian', 'email', 'Correo (opcional)', { type: 'email', hint: 'Si lo pones, el apoderado también tendrá acceso a la app al aprobar.' })}
       </fieldset>

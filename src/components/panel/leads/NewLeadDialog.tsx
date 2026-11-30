@@ -43,10 +43,12 @@ export function NewLeadDialog({ open, onClose, onCreated }: { open: boolean; onC
       {open && (
         <form id="new-lead" onSubmit={onSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
           <TextInput label="Nombre completo" name="fullName" autoComplete="off" error={errors.fullName} className="sm:col-span-2" />
-          <TextInput label="Celular" name="phone" inputMode="numeric" maxLength={11} placeholder="9XXXXXXXX" error={errors.phone} />
+          <TextInput label="Celular" name="phone" inputMode="numeric" maxLength={9} placeholder="9XXXXXXXX" error={errors.phone}
+            onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 9); }} />
           <SelectInput label="¿Cómo llegó?" name="source" defaultValue="PRESENCIAL" error={errors.source}
             options={[{ value: 'PRESENCIAL', label: 'Presencial' }, { value: 'WHATSAPP', label: 'WhatsApp' }]} />
-          <TextInput label="DNI (opcional)" name="dni" inputMode="numeric" maxLength={8} error={errors.dni} />
+          <TextInput label="DNI (opcional)" name="dni" inputMode="numeric" maxLength={8} error={errors.dni}
+            onChange={(e) => { e.target.value = e.target.value.replace(/\D/g, '').slice(0, 8); }} />
           <TextInput label="Correo (opcional)" name="email" type="email" error={errors.email} />
           <SelectInput label="Nivel de interés" name="levelId" placeholder="Sin definir" options={levels.map((l) => ({ value: l.id, label: l.name }))} error={errors.levelId} />
           <SelectInput label="Servicio" name="serviceId" placeholder="Sin definir" options={services.map((s) => ({ value: s.id, label: s.name }))} error={errors.serviceId} />
