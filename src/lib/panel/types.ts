@@ -97,7 +97,7 @@ export type StudentDetail = {
     id: string; fullName: string; email: string;
     enrollment: { id: string; period: string; status: EnrollmentStatus; level: Ref; grade: Ref; service: Ref; shift: Shift } | null;
   };
-  attendance: { from: string; to: string; expectedDays: number; attendedDays: number; rate: number | null; streak: number; markedToday: boolean };
+  attendance: { from: string; to: string; expectedDays: number; attendedDays: number; lateDays?: number; rate: number | null; streak: number; markedToday: boolean };
   exams: { count: number; latest: (ExamHistoryItem & { participants: number }) | null; change: number | null; history: ExamHistoryItem[] };
   weakCourses: CourseAverage[];
   strongCourses: CourseAverage[];
@@ -123,4 +123,20 @@ export type StaffRoleName = 'ADMIN' | 'ASESOR' | 'DOCENTE';
 export type StaffAccount = {
   id: string; email: string; fullName: string; role: StaffRoleName; isActive: boolean;
   lastLoginAt: string | null; createdAt: string; openLeads: number; manageable: boolean;
+};
+
+// ── Asistencia (lista por grupo) ──
+export type AttendanceStatus = 'PRESENTE' | 'TARDANZA';
+export type RollStatus = AttendanceStatus | 'AUSENTE'; // ausente = sin registro ese día
+
+export type RollStudent = {
+  id: string; fullName: string; dni: string; level: Ref; grade: string; shift: string;
+  record: { status: AttendanceStatus; method: 'QR' | 'MANUAL'; markedBy: string | null; at: string } | null;
+};
+
+export type AttendanceRoll = {
+  date: string; today: string;
+  editable: boolean; reason: string | null; canRemoveQr: boolean; tolerance: number;
+  students: RollStudent[];
+  summary: { total: number; present: number; late: number; absent: number };
 };

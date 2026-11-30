@@ -15,6 +15,8 @@ export const NAVIGATION: NavItem[] = [
   { href: '/panel', label: 'Inicio', icon: 'layout-dashboard', roles: ['ADMIN', 'ASESOR'] },
   { href: '/panel/solicitudes', label: 'Solicitudes', icon: 'clipboard-list', roles: ['ADMIN', 'ASESOR'] },
   { href: '/panel/pre-matriculas', label: 'Pre-matrículas', icon: 'file-text', roles: ['ADMIN', 'ASESOR'] },
+  // Primera opción del docente: entra directo a pasar lista.
+  { href: '/panel/asistencia', label: 'Asistencia', icon: 'calendar-check', roles: ['ADMIN', 'ASESOR', 'DOCENTE'] },
   { href: '/panel/alumnos', label: 'Alumnos', icon: 'users', roles: ['ADMIN', 'ASESOR', 'DOCENTE'] },
   { href: '/panel/simulacros', label: 'Simulacros', icon: 'book-open-check', roles: ['ADMIN', 'ASESOR', 'DOCENTE'] },
   { href: '/panel/contenido', label: 'Contenido web', icon: 'globe', roles: ['ADMIN'] },
