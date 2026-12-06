@@ -116,7 +116,7 @@ export function ConsentField({ id, checked, onChange, error }: {
           <a href="/privacidad" target="_blank" className="font-semibold text-marino underline">
             política de privacidad
           </a>{' '}
-          y que Triunfa Beca me contacte para darme información.
+          y que Academia Newton me contacte para darme información.
         </span>
       </label>
       {error && (

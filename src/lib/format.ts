@@ -11,7 +11,7 @@ export function formatTime(hhmm: string): string {
 
 export const isMorning = (hhmm: string) => Number(hhmm.split(':')[0]) < 12;
 
-export function whatsappLink(settings: Settings, text = 'Hola, quisiera información sobre Triunfa Beca.') {
+export function whatsappLink(settings: Settings, text = 'Hola, quisiera información sobre Academia Newton.') {
   if (!settings.whatsapp) return null;
   return `https://wa.me/${settings.whatsapp}?text=${encodeURIComponent(text)}`;
 }

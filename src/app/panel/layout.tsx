@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: { default: 'Panel', template: '%s | Panel Triunfa Beca' },
+  title: { default: 'Panel', template: '%s | Panel Academia Newton' },
   robots: { index: false, follow: false },
 };
 

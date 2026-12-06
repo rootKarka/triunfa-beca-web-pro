@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
             Solicitudes, matrículas, simulacros y la web de la academia, en un solo lugar.
           </p>
         </div>
-        <p className="relative text-xs text-gris-azul">© {new Date().getFullYear()} Triunfa Beca · Atalaya, Ucayali</p>
+        <p className="relative text-xs text-gris-azul">© {new Date().getFullYear()} Academia Newton · Atalaya, Ucayali</p>
       </section>
 
       <section className="flex items-center justify-center px-6 py-12 sm:px-12">
@@ -31,7 +31,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
           <p className="mt-2 text-sm leading-6 text-acero-oscuro">Ingresa con la cuenta que te dio la academia.</p>
           <LoginForm next={next} />
           <p className="mt-8 border-t border-celeste pt-5 text-center text-xs text-acero-oscuro">
-            Acceso solo para el equipo de Triunfa Beca. Alumnos y apoderados ingresan desde la app.
+            Acceso solo para el equipo de Academia Newton. Alumnos y apoderados ingresan desde la app.
           </p>
         </div>
       </section>

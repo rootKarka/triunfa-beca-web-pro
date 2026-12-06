@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/site/JsonLd';
 
 export async function generateMetadata(): Promise<Metadata> {
   const { seo } = await getContent();
-  const title = seo?.metaTitle ?? 'Triunfa Beca';
+  const title = seo?.metaTitle ?? 'Academia Newton';
   const description = seo?.metaDescription;
   const ogImage = seo?.ogImage?.url;
 
@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: {
       type: 'website',
       locale: 'es_PE',
-      siteName: 'Triunfa Beca',
+      siteName: 'Academia Newton',
       title,
       description,
       ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630 }] } : {}),

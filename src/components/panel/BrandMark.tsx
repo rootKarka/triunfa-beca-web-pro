@@ -9,7 +9,7 @@ export function BrandMark({ compact = false, light = false }: { compact?: boolea
       </span>
       {!compact && (
         <span className={`truncate font-display text-lg font-bold leading-tight ${light ? 'text-celeste' : 'text-noche'}`}>
-          Triunfa Beca
+          Academia Newton
         </span>
       )}
     </span>

@@ -57,7 +57,7 @@ export function Dashboard({ firstName }: { firstName: string }) {
         <div>
           <p className="text-sm font-bold text-acero-oscuro first-letter:uppercase">{today()}</p>
           <h1 className="font-display text-3xl font-bold">{greeting()}, {firstName}</h1>
-          <p className="mt-1 text-sm text-acero-oscuro">Este es el resumen de actividad de Triunfa Beca.</p>
+          <p className="mt-1 text-sm text-acero-oscuro">Este es el resumen de actividad de Academia Newton.</p>
         </div>
         <Link href="/panel/solicitudes" className="text-sm font-bold text-marino hover:underline">Ver todas las solicitudes →</Link>
       </div>

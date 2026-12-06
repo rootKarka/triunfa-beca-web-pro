@@ -5,7 +5,7 @@ import { getContent } from '@/lib/content';
 
 export const metadata: Metadata = {
   title: 'Política de privacidad',
-  description: 'Cómo Triunfa Beca recopila, usa y protege tus datos personales.',
+  description: 'Cómo Academia Newton recopila, usa y protege tus datos personales.',
   alternates: { canonical: '/privacidad' },
 };
 
@@ -17,7 +17,7 @@ export default async function PrivacyPage() {
       <h1 className="font-display text-4xl font-extrabold text-noche">Política de privacidad</h1>
       <div className="mt-8 space-y-6 leading-relaxed text-noche/85 [&_h2]:mt-10 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-noche">
         <p>
-          En Triunfa Beca protegemos los datos personales que nos confías, de acuerdo con la Ley N.° 29733,
+          En Academia Newton protegemos los datos personales que nos confías, de acuerdo con la Ley N.° 29733,
           Ley de Protección de Datos Personales, y su reglamento.
         </p>
 

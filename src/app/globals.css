@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Paleta y tipografías de Triunfa Beca.
+/* Paleta y tipografías de Academia Newton.
    Con Tailwind 4 se definen aquí y quedan disponibles como clases: bg-marino, text-noche, font-display... */
 @theme {
   --color-noche: #021024;        /* textos principales, pie de página */

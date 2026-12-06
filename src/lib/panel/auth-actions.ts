@@ -31,7 +31,7 @@ export async function loginAction(_prev: LoginState, formData: FormData): Promis
   // Alumnos y apoderados usan la app móvil, no el panel: se cierra la sesión recién creada.
   if (!isStaffRole(data.user.role)) {
     await callApi('auth/logout', { method: 'POST', body: JSON.stringify({ refreshToken: data.refreshToken }) });
-    return { error: 'Tu cuenta es de alumno o apoderado: ingresa desde la app de Triunfa Beca.', email };
+    return { error: 'Tu cuenta es de alumno o apoderado: ingresa desde la app de Academia Newton.', email };
   }
 
   await saveSession(data);

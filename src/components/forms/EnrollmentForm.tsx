@@ -191,7 +191,7 @@ export function EnrollmentForm({
             <TextField id={fieldId('student.phone')} label="Celular" required inputMode="tel" maxLength={11} placeholder="9XX XXX XXX"
               value={values.student.phone} onChange={(e) => set('student', 'phone', e.target.value)} error={err('student', 'phone')} />
             <TextField id={fieldId('student.email')} label="Correo electrónico" required type="email" className="sm:col-span-2"
-              placeholder="estudiante@gmail.com" hint="Será su usuario para la app de Triunfa Beca."
+              placeholder="estudiante@gmail.com" hint="Será su usuario para la app de Academia Newton."
               value={values.student.email} onChange={(e) => set('student', 'email', e.target.value)} error={err('student', 'email')} />
           </div>
         )}

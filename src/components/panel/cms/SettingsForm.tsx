@@ -11,7 +11,7 @@ import { useToast } from '../ui/Toast';
 const FIELDS: { name: string; label: string; hint?: string; placeholder?: string; type?: string; group: 'contacto' | 'redes' }[] = [
   { name: 'phone', label: 'Teléfono', placeholder: '947 377 284', group: 'contacto' },
   { name: 'whatsapp', label: 'WhatsApp', hint: 'Solo números, con el código de Perú (51) adelante.', placeholder: '51947377284', group: 'contacto' },
-  { name: 'email', label: 'Correo', type: 'email', placeholder: 'triunfabeca@gmail.com', group: 'contacto' },
+  { name: 'email', label: 'Correo', type: 'email', placeholder: 'academianewton2027@gmail.com', group: 'contacto' },
   { name: 'address', label: 'Dirección', placeholder: 'Calle Nicolás Vela', group: 'contacto' },
   { name: 'addressReference', label: 'Referencia', placeholder: 'Por el Parque de Pascual Alegre', group: 'contacto' },
   { name: 'city', label: 'Ciudad', placeholder: 'Atalaya, Ucayali', group: 'contacto' },

@@ -10,7 +10,7 @@ const sans = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-jakarta',
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
-  title: { default: 'Triunfa Beca', template: '%s | Triunfa Beca' },
+  title: { default: 'Academia Newton', template: '%s | Academia Newton' },
   icons: { icon: '/logo.png' },
 };
 

@@ -16,7 +16,7 @@ export function LoginForm({ next }: { next?: string }) {
           <Mail aria-hidden="true" className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-acero" />
           <input
             id="email" name="email" type="email" autoComplete="username" required defaultValue={state.email}
-            placeholder="nombre@triunfabeca.pe"
+            placeholder="nombre@academianewton.pe"
             className="panel-input h-12 pl-10"
           />
         </div>

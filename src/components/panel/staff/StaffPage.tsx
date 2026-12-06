@@ -216,7 +216,7 @@ function AccountForm({ account, onClose, onCreated, onSaved }: { account?: Staff
       footer={<><Button variant="outline" onClick={onClose} disabled={pending}>Cancelar</Button><Button type="submit" form="account-form" loading={pending}>{account ? 'Guardar' : 'Crear cuenta'}</Button></>}>
       <form id="account-form" onSubmit={submit} noValidate className="space-y-4">
         <TextInput label="Nombre completo" name="fullName" defaultValue={account?.fullName} autoComplete="off" error={errors.fullName} />
-        {!account && <TextInput label="Correo" name="email" type="email" autoComplete="off" placeholder="nombre@triunfabeca.pe" hint="Con este correo ingresará al panel." error={errors.email} />}
+        {!account && <TextInput label="Correo" name="email" type="email" autoComplete="off" placeholder="nombre@academianewton.pe" hint="Con este correo ingresará al panel." error={errors.email} />}
         <fieldset>
           <legend className="mb-2 text-sm font-bold">Rol</legend>
           <div role="radiogroup" aria-label="Rol" className="grid gap-2 sm:grid-cols-2">
@@ -251,7 +251,7 @@ function CredentialDialog({ credential, onClose }: { credential: Credential | nu
             <p className="mt-1 break-all text-sm font-semibold">{credential.email}</p>
             <p className="mt-1 font-mono text-lg font-bold tracking-wider">{credential.password}</p>
           </div>
-          <Button variant="outline" onClick={() => navigator.clipboard?.writeText(`Panel Triunfa Beca\nCorreo: ${credential.email}\nContraseña temporal: ${credential.password}`).then(() => toast.success('Copiado'))}>
+          <Button variant="outline" onClick={() => navigator.clipboard?.writeText(`Panel Academia Newton\nCorreo: ${credential.email}\nContraseña temporal: ${credential.password}`).then(() => toast.success('Copiado'))}>
             <Copy className="size-4" />Copiar datos de acceso
           </Button>
         </div>

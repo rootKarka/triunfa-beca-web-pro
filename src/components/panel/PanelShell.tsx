@@ -46,7 +46,7 @@ export function PanelShell({ user, children }: { user: User; children: ReactNode
           ${mobileOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'} ${collapsed ? 'md:w-[76px]' : 'md:w-64'}`}
       >
         <div className={`flex h-[72px] items-center border-b border-gris-azul/25 px-5 ${collapsed ? 'md:justify-center md:px-0' : 'justify-between'}`}>
-          <Link href={items[0]?.href ?? '/panel'} aria-label="Triunfa Beca, ir al inicio del panel" className="min-w-0">
+          <Link href={items[0]?.href ?? '/panel'} aria-label="Academia Newton, ir al inicio del panel" className="min-w-0">
             <BrandMark compact={collapsed} light />
           </Link>
           <button type="button" className="panel-btn size-9 px-0 text-celeste hover:bg-white/10 md:hidden" onClick={() => setMobileOpen(false)} aria-label="Cerrar menú">

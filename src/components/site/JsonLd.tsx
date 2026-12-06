@@ -13,7 +13,7 @@ export function JsonLd({ data }: { data: PublicContent }) {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
-    name: 'Triunfa Beca',
+    name: 'Academia Newton',
     url: siteUrl(),
     logo: `${siteUrl()}/logo.png`,
     ...(settings.slogan ? { slogan: settings.slogan } : {}),

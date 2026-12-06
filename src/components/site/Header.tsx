@@ -31,7 +31,7 @@ export function Header({ links, ctaHref }: { links: NavLink[]; ctaHref: string |
             <Image src="/logo.png" alt="" width={36} height={36} priority />
           </span>
           <span className={`font-display text-lg font-bold tracking-tight ${solid ? 'text-marino' : 'text-white'}`}>
-            Triunfa Beca
+            Academia Newton
           </span>
         </a>
 

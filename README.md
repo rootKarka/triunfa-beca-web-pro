@@ -1,4 +1,4 @@
-# Web Triunfa Beca (Next.js 16)
+# Web Academia Newton (Next.js 16)
 
 Web pública (`/`) + panel administrativo (`/panel`) en un solo proyecto. El contenido sale de la API y se edita desde el panel.
 
@@ -101,9 +101,9 @@ Ingresa en `/panel/login` con los usuarios del seed (contraseña `TriunfaDemo202
 
 | Usuario | Ve |
 |---|---|
-| `admin@triunfabeca.pe` | Todo, incluido **Contenido web** |
-| `asesora@triunfabeca.pe` | Inicio, Solicitudes, Pre-matrículas, Alumnos, Simulacros |
-| `docente@triunfabeca.pe` | Alumnos (marca asistencia) y Simulacros (registra notas) |
+| `admin@academianewton.pe` | Todo, incluido **Contenido web** |
+| `asesora@academianewton.pe` | Inicio, Solicitudes, Pre-matrículas, Alumnos, Simulacros |
+| `docente@academianewton.pe` | Alumnos (marca asistencia) y Simulacros (registra notas) |
 
 Alumnos y apoderados no entran al panel: usan la app móvil.
 

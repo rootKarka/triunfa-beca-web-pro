@@ -22,7 +22,7 @@ export function Footer({ settings, links }: { settings: Settings; links: NavLink
             <span className="grid size-12 place-items-center rounded-full bg-white">
               <Image src="/logo.png" alt="" width={40} height={40} />
             </span>
-            <span className="font-display text-xl font-bold text-white">Triunfa Beca</span>
+            <span className="font-display text-xl font-bold text-white">Academia Newton</span>
           </div>
           {settings.slogan && <p className="mt-4 max-w-xs text-sm leading-relaxed">{settings.slogan}</p>}
           {social.length > 0 && (
@@ -82,7 +82,7 @@ export function Footer({ settings, links }: { settings: Settings; links: NavLink
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-xs text-gris-azul sm:flex-row md:px-8">
-          <p>© {year} Triunfa Beca. Todos los derechos reservados.</p>
+          <p>© {year} Academia Newton. Todos los derechos reservados.</p>
           <a href="/privacidad" className="hover:text-white">
             Política de privacidad
           </a>

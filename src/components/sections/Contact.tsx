@@ -64,7 +64,7 @@ export function Contact({ content, data, tone }: SectionProps) {
           {content.mapEmbedUrl ? (
             <iframe
               src={content.mapEmbedUrl}
-              title="Ubicación de Triunfa Beca en Google Maps"
+              title="Ubicación de Academia Newton en Google Maps"
               className="size-full min-h-80 border-0"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -74,7 +74,7 @@ export function Contact({ content, data, tone }: SectionProps) {
               <span className="grid size-16 place-items-center rounded-full bg-rojo">
                 <Navigation className="size-7" aria-hidden="true" />
               </span>
-              <p className="font-display text-2xl font-bold">Academia Triunfa Beca</p>
+              <p className="font-display text-2xl font-bold">Academia Newton</p>
               <p className="text-celeste">
                 {[settings.address, settings.addressReference].filter(Boolean).join(' · ')}
               </p>
